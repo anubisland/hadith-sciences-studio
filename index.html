@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f5c4d" />
+  <meta name="description" content="مختبر علوم الحديث النبوي: تطبيق ويب تقدمي تفاعلي لتعلم مصطلح الحديث، الجرح والتعديل، العلل والتخريج، وشرح الحديث وفقهه على منهج أهل السنة والجماعة." />
+  <title>مختبر علوم الحديث النبوي | Hadith Sciences Studio</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="./icons/header-logo.png" alt="علوم الحديث النبوي — مختبر علوم الحديث" class="brand-banner-logo" width="640" height="183" />
+        <h1 class="sr-only">مختبر علوم الحديث النبوي</h1>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-pill" id="headerProgressPill" title="تقدمك المحفوظ محلياً">
+          <span class="progress-dot"></span>
+          <span id="headerProgressText">التقدم: 0%</span>
+        </div>
+        <button type="button" class="btn-icon" id="installPwaBtn" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق على جهازك">
+          <span>تثبيت PWA</span>
+        </button>
+        <button type="button" class="btn-icon" id="themeToggleBtn" aria-label="تبديل المظهر الليلي والنهاري" title="تبديل المظهر">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary Visual Navigation -->
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <div class="container nav-scroll" role="tablist">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-view="overview">
+          <span class="tab-icon">◈</span>
+          <span>الركائز والمنهج</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="sanad-lab">
+          <span class="tab-icon">⛓</span>
+          <span>مختبر فحص السند</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="explorer">
+          <span class="tab-icon">⚖</span>
+          <span>مستكشف الأنواع والعلل</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="jarh-ilal">
+          <span class="tab-icon">✦</span>
+          <span>الجرح والتعديل والعلل</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="practice">
+          <span class="tab-icon">❖</span>
+          <span>الاختبارات والبطاقات</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="references">
+          <span class="tab-icon">▤</span>
+          <span>المصادر المعتمدة</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container app-main" id="appMain">
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-box">
+      <div class="spinner"></div>
+      <p>جارٍ تحميل المادة العلمية لعلوم الحديث...</p>
+    </div>
+
+    <!-- VIEW 1: Overview & 4 Core Pillars -->
+    <section id="view-overview" class="view-section active" hidden>
+      <div class="hero-card">
+        <div class="hero-pattern" aria-hidden="true"></div>
+        <div class="hero-content">
+          <span class="hero-kicker">تطبيق تفاعلي ذكي لعلوم الحديث</span>
+          <h2>تعلّم صناعة المحدثين بفهمٍ تطبيقيّ لا بسردٍ جامد</h2>
+          <p class="hero-desc">
+            افحص الأسانيد خطوة بخطوة، وازن بين مراتب الجرح والتعديل، واكتشف الفروق الدقيقة بين الأنواع والعلل، واختبر ملكتك الحديثية مع توثيق مباشر من أمهات كتب أهل السنة والجماعة.
+          </p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" data-jump="sanad-lab">ابدأ مختبر فحص السند</button>
+            <button type="button" class="btn btn-secondary" data-jump="explorer">جرّب شجرة الحكم على الحديث</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+
+      <div class="section-head">
+        <h3>الأركان الأربعة لعلوم الحديث</h3>
+        <p>اختر ركناً لاستعراض دروسه المحرّرة ومفاتيحه العلمية ومصادره.</p>
+      </div>
+
+      <div class="pillars-grid" id="pillarsGrid"></div>
+      <div class="pillar-detail-panel" id="pillarDetailPanel"></div>
+    </section>
+
+    <!-- VIEW 2: Interactive Sanad & Ruling Simulator -->
+    <section id="view-sanad-lab" class="view-section" hidden>
+      <div class="section-head">
+        <h3>مختبر فحص السند والحكم على الحديث</h3>
+        <p>اختر حالة تطبيقية، ثم افحص الشروط الخمسة للحديث الصحيح خطوة بخطوة لتصل إلى الحكم العلمي المعلّل.</p>
+      </div>
+
+      <div class="case-selector-bar" id="labCaseSelector"></div>
+
+      <div class="lab-workspace" id="labWorkspace">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: Classification & Defect Explorer + Decision Tree -->
+    <section id="view-explorer" class="view-section" hidden>
+      <div class="section-head">
+        <h3>مستكشف الأنواع والعلل وشجرة الحكم</h3>
+        <p>قارن بصرياً بين المصطلحات المتقاربة، أو استخدم شجرة اتخاذ القرار التفاعلية لتصنيف أي حديث خطوة بخطوة.</p>
+      </div>
+
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" data-explorer-mode="comparisons">بطاقات المقارنة البصرية</button>
+        <button type="button" class="subtab-btn" data-explorer-mode="tree">شجرة الحكم التفاعلية</button>
+      </div>
+
+      <div id="explorerComparisonsPane">
+        <div class="filter-chips" id="comparisonFilters"></div>
+        <div class="comparisons-stack" id="comparisonsList"></div>
+      </div>
+
+      <div id="explorerTreePane" hidden>
+        <div class="decision-tree-card" id="decisionTreeContainer"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Jarh & Ta'dil + Ilal & Fiqh al-Hadith -->
+    <section id="view-jarh-ilal" class="view-section" hidden>
+      <div class="section-head">
+        <h3>الجرح والتعديل، والعلل، وفقه الحديث</h3>
+        <p>ميزان نقد الرواة، وتراجم تطبيقية، ومنهج الأئمة في كشف العلل الخفية ودفع التعارض الظاهري.</p>
+      </div>
+
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" data-jarh-mode="ranks">سلم الجرح والتعديل</button>
+        <button type="button" class="subtab-btn" data-jarh-mode="biographies">تراجم وقواعد الترجيح</button>
+        <button type="button" class="subtab-btn" data-jarh-mode="ilal-fiqh">العلل ومختلف الحديث</button>
+      </div>
+
+      <div id="jarhRanksPane"></div>
+      <div id="jarhBioPane" hidden></div>
+      <div id="jarhIlalFiqhPane" hidden></div>
+    </section>
+
+    <!-- VIEW 5: Interactive Quizzes & Flashcards -->
+    <section id="view-practice" class="view-section" hidden>
+      <div class="section-head">
+        <h3>الاختبارات التطبيقية وبطاقات المراجعة</h3>
+        <p>شخّص حالات إسنادية ومتنية واقعية، وراجع المفاهيم الأساسية ببطاقات تفاعلية تُحفظ نتائجها محلياً على جهازك.</p>
+      </div>
+
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn active" data-practice-mode="quiz">اختبار التشخيص الإسنادي</button>
+        <button type="button" class="subtab-btn" data-practice-mode="flashcards">بطاقات المراجعة السريعة</button>
+      </div>
+
+      <div id="practiceQuizPane"></div>
+      <div id="practiceFlashcardsPane" hidden></div>
+    </section>
+
+    <!-- VIEW 6: Authoritative References -->
+    <section id="view-references" class="view-section" hidden>
+      <div class="section-head">
+        <h3>المصادر والمراجع المعتمدة</h3>
+        <p>أمهات كتب أهل السنة والجماعة التي بُني عليها منهج التطبيق وتوثيقاته.</p>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input type="search" id="refSearchInput" class="search-input" placeholder="ابحث باسم الكتاب أو المؤلف أو التخصص..." aria-label="البحث في المراجع" />
+      </div>
+      <div class="references-grid" id="referencesGrid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <p>مختبر علوم الحديث النبوي (<code>hadith-sciences-studio</code>) — مبادرة تعليمية مفتوحة ضمن مؤسسة <strong>anubisland</strong></p>
+      <p class="footer-note">يعمل دون إنترنت (PWA) • التقدم محفوظ محلياً في متصفحك • منهج أهل السنة والجماعة</p>
+    </div>
+  </footer>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
