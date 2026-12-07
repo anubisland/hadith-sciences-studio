@@ -260,20 +260,20 @@ body {
 }
 
 /* ==========================================================================
-   Bottom Islamic Navigation Bar (Unified Calm Light Sage-Parchment)
+   Bottom Islamic Navigation Bar (Step 3: Soft Medium Emerald)
    ========================================================================== */
 .islamic-nav {
   position: fixed;
   bottom: 0;
   inset-inline: 0;
   z-index: 45;
-  background-color: #c8e5d8;
+  background-color: #2f745e;
   background-image:
-    url('../assets/pattern-page.svg'),
-    linear-gradient(135deg, #bdded0 0%, #d4ece1 100%);
+    url('../assets/pattern-nav.svg'),
+    linear-gradient(135deg, #357d66 0%, #2a6b56 100%);
   background-size: 80px 80px, 100% 100%;
   border-radius: 1.4rem 1.4rem 0 0;
-  box-shadow: 0 -2px 0 #C59B27, 0 -6px 18px rgba(15, 76, 58, 0.14);
+  box-shadow: 0 -2px 0 #C59B27, 0 -6px 18px rgba(15, 45, 36, 0.2);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -293,7 +293,7 @@ body {
   gap: 0.2rem;
   border: none;
   background: transparent;
-  color: #35584d;
+  color: rgba(246, 240, 222, 0.9);
   font-family: inherit;
   font-size: 0.75rem;
   font-weight: 600;
@@ -304,12 +304,13 @@ body {
 }
 
 .nav-tab:hover {
-  color: #0F4C3A;
+  color: #ffffff;
 }
 
 .nav-tab.active {
-  color: #0F4C3A;
+  color: #F5D77A;
   font-weight: 700;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
 }
 
 .nav-tab.active::after {
@@ -319,11 +320,11 @@ body {
   width: 30px;
   height: 3.5px;
   border-radius: 0 0 4px 4px;
-  background: #C59B27;
+  background: #F5D77A;
 }
 
 [data-theme="dark"] .nav-tab {
-  color: rgba(232, 244, 239, 0.78);
+  color: rgba(232, 244, 239, 0.8);
 }
 
 [data-theme="dark"] .nav-tab:hover,
@@ -365,35 +366,41 @@ body {
 }
 
 /* ==========================================================================
-   Hero Card (Calm Light Sage-Parchment — Unified with Bottom Nav)
+   Hero Card (Step 2: Medium-Rich Calm Emerald — Lighter than Header, Deeper than Nav)
    ========================================================================== */
 .hero-card {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background-color: #c8e5d8;
+  background-color: #1d5d4a;
   background-image:
-    url('../assets/pattern-page.svg'),
-    linear-gradient(135deg, #bdded0 0%, #d4ece1 100%);
+    url('../assets/pattern-nav.svg'),
+    linear-gradient(135deg, #236b55 0%, #195342 100%);
   background-size: 80px 80px, 100% 100%;
-  border: 1.5px solid rgba(197, 155, 39, 0.48);
-  color: #102e25;
+  border: 1.5px solid rgba(226, 194, 107, 0.4);
+  color: #f6faf8;
   padding: 1.75rem;
   margin-bottom: 1.75rem;
-  box-shadow: 0 8px 22px rgba(15, 76, 58, 0.11);
+  box-shadow: 0 8px 24px rgba(15, 50, 39, 0.18);
   display: grid;
   grid-template-columns: 1.45fr 1fr;
   gap: 1.4rem;
   align-items: center;
 }
 
-[data-theme="dark"] .hero-card,
-[data-theme="dark"] .islamic-nav {
-  background-color: #16362c;
+[data-theme="dark"] .hero-card {
+  background-color: #153e32;
   background-image:
     url('../assets/pattern-nav.svg'),
-    linear-gradient(135deg, #1b4337 0%, #122d25 100%);
+    linear-gradient(135deg, #1b4d3e 0%, #12362b 100%);
   color: #f1f7f4;
+}
+
+[data-theme="dark"] .islamic-nav {
+  background-color: #1e5141;
+  background-image:
+    url('../assets/pattern-nav.svg'),
+    linear-gradient(135deg, #25614e 0%, #1b4a3b 100%);
 }
 
 .hero-glow {
@@ -403,7 +410,7 @@ body {
   width: 12rem;
   height: 12rem;
   border-radius: 50%;
-  background: rgba(197, 155, 39, 0.16);
+  background: rgba(226, 194, 107, 0.2);
   filter: blur(42px);
   pointer-events: none;
 }
@@ -417,16 +424,12 @@ body {
   display: inline-block;
   padding: 0.26rem 0.8rem;
   border-radius: 999px;
-  background: rgba(197, 155, 39, 0.16);
-  border: 1px solid rgba(197, 155, 39, 0.42);
-  color: #8A6412;
+  background: rgba(226, 194, 107, 0.18);
+  border: 1px solid rgba(226, 194, 107, 0.36);
+  color: #F5D77A;
   font-size: 0.8rem;
   font-weight: 700;
   margin-bottom: 0.65rem;
-}
-
-[data-theme="dark"] .hero-kicker {
-  color: #F5D77A;
 }
 
 .hero-content h2 {
@@ -434,21 +437,13 @@ body {
   font-family: var(--font-serif);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   line-height: 1.38;
-  color: #0F4C3A;
-}
-
-[data-theme="dark"] .hero-content h2 {
   color: #ffffff;
 }
 
 .hero-desc {
   margin: 0 0 1.2rem;
-  color: #35544a;
+  color: rgba(244, 249, 247, 0.9);
   font-size: 0.94rem;
-}
-
-[data-theme="dark"] .hero-desc {
-  color: rgba(244, 249, 247, 0.85);
 }
 
 .hero-cta {
@@ -466,37 +461,24 @@ body {
 }
 
 .stat-tile {
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(15, 76, 58, 0.16);
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(226, 194, 107, 0.3);
   border-radius: var(--radius-md);
   padding: 0.9rem 0.75rem;
   text-align: center;
   backdrop-filter: blur(4px);
 }
 
-[data-theme="dark"] .stat-tile {
-  background: rgba(0, 0, 0, 0.24);
-  border-color: rgba(226, 194, 107, 0.26);
-}
-
 .stat-tile strong {
   display: block;
   font-size: 1.55rem;
-  color: #0F4C3A;
-  line-height: 1.15;
-}
-
-[data-theme="dark"] .stat-tile strong {
   color: #F5D77A;
+  line-height: 1.15;
 }
 
 .stat-tile span {
   font-size: 0.8rem;
-  color: #426157;
-}
-
-[data-theme="dark"] .stat-tile span {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 /* ==========================================================================
@@ -535,21 +517,14 @@ body {
 
 .btn-glass,
 .btn-secondary {
-  background: rgba(15, 76, 58, 0.1);
-  color: #0F4C3A;
-  border: 1px solid rgba(15, 76, 58, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(226, 194, 107, 0.42);
 }
 
 .btn-glass:hover,
 .btn-secondary:hover {
-  background: rgba(15, 76, 58, 0.18);
-}
-
-[data-theme="dark"] .btn-glass,
-[data-theme="dark"] .btn-secondary {
-  background: rgba(255, 255, 255, 0.13);
-  color: #ffffff;
-  border-color: rgba(226, 194, 107, 0.4);
+  background: rgba(255, 255, 255, 0.22);
 }
 
 .btn-teal {

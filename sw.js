@@ -1,10 +1,10 @@
-const CACHE_NAME = 'hadith-sciences-studio-v1.3.0';
+const CACHE_NAME = 'hadith-sciences-studio-v1.3.1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/styles.css?v=1.3.0',
-  './js/app.js?v=1.3.0',
+  './css/styles.css?v=1.3.1',
+  './js/app.js?v=1.3.1',
   './data/hadith-sciences.json',
   './assets/pattern-header.svg',
   './assets/pattern-page.svg',
