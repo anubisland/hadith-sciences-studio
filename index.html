@@ -2,10 +2,10 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f5c4d" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F4C3A" />
   <meta name="description" content="مختبر علوم الحديث النبوي: تطبيق ويب تقدمي تفاعلي لتعلم مصطلح الحديث، الجرح والتعديل، العلل والتخريج، وشرح الحديث وفقهه على منهج أهل السنة والجماعة." />
-  <title>مختبر علوم الحديث النبوي | Hadith Sciences Studio</title>
+  <title>علوم الحديث النبوي | Hadith Sciences Studio</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
@@ -20,57 +20,27 @@
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
-  <!-- Top Header -->
-  <header class="app-header">
+  <!-- Curved Islamic Header (Matching Ulum al-Quran / Aqeedah / Noor) -->
+  <header class="islamic-header">
     <div class="container header-inner">
-      <div class="brand">
-        <img src="./icons/header-logo.png" alt="علوم الحديث النبوي — مختبر علوم الحديث" class="brand-banner-logo" width="640" height="183" />
+      <a href="#overview" class="brand" data-jump="overview" aria-label="الرئيسية - علوم الحديث">
+        <img src="./icons/header-logo.png" alt="علوم الحديث النبوي" class="brand-banner-logo" width="640" height="183" />
         <h1 class="sr-only">مختبر علوم الحديث النبوي</h1>
-      </div>
+      </a>
 
       <div class="header-actions">
         <div class="progress-pill" id="headerProgressPill" title="تقدمك المحفوظ محلياً">
           <span class="progress-dot"></span>
           <span id="headerProgressText">التقدم: 0%</span>
         </div>
-        <button type="button" class="btn-icon" id="installPwaBtn" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق على جهازك">
-          <span>تثبيت PWA</span>
+        <button type="button" class="header-gold-btn" id="installPwaBtn" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق على جهازك">
+          <span>⬇ تثبيت</span>
         </button>
-        <button type="button" class="btn-icon" id="themeToggleBtn" aria-label="تبديل المظهر الليلي والنهاري" title="تبديل المظهر">
+        <button type="button" class="header-gold-btn icon-only" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل الوضع">
           <span id="themeIcon">🌙</span>
         </button>
       </div>
     </div>
-
-    <!-- Primary Visual Navigation -->
-    <nav class="main-nav" aria-label="التنقل الرئيسي">
-      <div class="container nav-scroll" role="tablist">
-        <button class="nav-tab active" role="tab" aria-selected="true" data-view="overview">
-          <span class="tab-icon">◈</span>
-          <span>الركائز والمنهج</span>
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-view="sanad-lab">
-          <span class="tab-icon">⛓</span>
-          <span>مختبر فحص السند</span>
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-view="explorer">
-          <span class="tab-icon">⚖</span>
-          <span>مستكشف الأنواع والعلل</span>
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-view="jarh-ilal">
-          <span class="tab-icon">✦</span>
-          <span>الجرح والتعديل والعلل</span>
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-view="practice">
-          <span class="tab-icon">❖</span>
-          <span>الاختبارات والبطاقات</span>
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-view="references">
-          <span class="tab-icon">▤</span>
-          <span>المصادر المعتمدة</span>
-        </button>
-      </div>
-    </nav>
   </header>
 
   <main class="container app-main" id="appMain">
@@ -83,19 +53,47 @@
     <!-- VIEW 1: Overview & 4 Core Pillars -->
     <section id="view-overview" class="view-section active" hidden>
       <div class="hero-card">
-        <div class="hero-pattern" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-content">
-          <span class="hero-kicker">تطبيق تفاعلي ذكي لعلوم الحديث</span>
-          <h2>تعلّم صناعة المحدثين بفهمٍ تطبيقيّ لا بسردٍ جامد</h2>
+          <span class="hero-kicker">✦ السلام عليكم ورحمة الله — منهج أهل السنة والجماعة</span>
+          <h2>رحلتك التفاعلية في علوم الحديث النبوي</h2>
           <p class="hero-desc">
-            افحص الأسانيد خطوة بخطوة، وازن بين مراتب الجرح والتعديل، واكتشف الفروق الدقيقة بين الأنواع والعلل، واختبر ملكتك الحديثية مع توثيق مباشر من أمهات كتب أهل السنة والجماعة.
+            افحص الأسانيد خطوة بخطوة، وازن بين مراتب الجرح والتعديل، واكتشف الفروق الدقيقة بين الأنواع والعلل، واختبر ملكتك الحديثية بتوثيق مباشر من أمهات كتب المحدثين.
           </p>
           <div class="hero-cta">
-            <button type="button" class="btn btn-primary" data-jump="sanad-lab">ابدأ مختبر فحص السند</button>
-            <button type="button" class="btn btn-secondary" data-jump="explorer">جرّب شجرة الحكم على الحديث</button>
+            <button type="button" class="btn btn-gold" data-jump="sanad-lab">⛓ ابدأ مختبر فحص السند</button>
+            <button type="button" class="btn btn-glass" data-jump="explorer">⚖ جرّب شجرة الحكم</button>
           </div>
         </div>
         <div class="hero-stats" id="heroStats"></div>
+      </div>
+
+      <!-- Calm Tinted Interactive Module Cards -->
+      <div class="section-head">
+        <h3>الوحدات التفاعلية</h3>
+        <p>اختر الوحدة التي ترغب في استكشافها والتطبيق عليها.</p>
+      </div>
+      <div class="modules-grid">
+        <button type="button" class="module-card tint-emerald" data-jump="sanad-lab">
+          <span class="module-emoji">⛓️</span>
+          <h4>مختبر فحص السند</h4>
+          <p>تحقق من شروط القبول الخمسة خطوة بخطوة للوصول إلى الحكم.</p>
+        </button>
+        <button type="button" class="module-card tint-gold" data-jump="explorer">
+          <span class="module-emoji">⚖️</span>
+          <h4>مستكشف الأنواع والشجرة</h4>
+          <p>مقارنات بصرية وشجرة قرار تفاعلية لتصنيف الحديث.</p>
+        </button>
+        <button type="button" class="module-card tint-plum" data-jump="jarh-ilal">
+          <span class="module-emoji">🔍</span>
+          <h4>الجرح والتعديل والعلل</h4>
+          <p>مراتب النقاد وتراجم الرواة وكشف العلل ومختلف الحديث.</p>
+        </button>
+        <button type="button" class="module-card tint-sky" data-jump="practice">
+          <span class="module-emoji">🏆</span>
+          <h4>الاختبارات والبطاقات</h4>
+          <p>تشخيص حالات إسنادية وبطاقات مراجعة تحفظ تقدمك محلياً.</p>
+        </button>
       </div>
 
       <div class="section-head">
@@ -115,10 +113,7 @@
       </div>
 
       <div class="case-selector-bar" id="labCaseSelector"></div>
-
-      <div class="lab-workspace" id="labWorkspace">
-        <!-- Rendered dynamically by app.js -->
-      </div>
+      <div class="lab-workspace" id="labWorkspace"></div>
     </section>
 
     <!-- VIEW 3: Classification & Defect Explorer + Decision Tree -->
@@ -193,10 +188,40 @@
 
   <footer class="app-footer">
     <div class="container footer-inner">
-      <p>مختبر علوم الحديث النبوي (<code>hadith-sciences-studio</code>) — مبادرة تعليمية مفتوحة ضمن مؤسسة <strong>anubisland</strong></p>
+      <p>علوم الحديث النبوي (<code>hadith-sciences-studio</code>) — ضمن سلسلة التطبيقات الإسلامية لمؤسسة <strong>anubisland</strong></p>
       <p class="footer-note">يعمل دون إنترنت (PWA) • التقدم محفوظ محلياً في متصفحك • منهج أهل السنة والجماعة</p>
     </div>
   </footer>
+
+  <!-- Bottom Islamic Navigation Bar (Matching Ulum al-Quran / Aqeedah / Noor) -->
+  <nav class="islamic-nav" aria-label="التنقل الرئيسي">
+    <div class="islamic-nav-inner" role="tablist">
+      <button class="nav-tab active" role="tab" aria-selected="true" data-view="overview">
+        <span class="tab-icon">🕌</span>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="sanad-lab">
+        <span class="tab-icon">⛓️</span>
+        <span>المختبر</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="explorer">
+        <span class="tab-icon">⚖️</span>
+        <span>الأنواع</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="jarh-ilal">
+        <span class="tab-icon">🔍</span>
+        <span>الرجال والعلل</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="practice">
+        <span class="tab-icon">🏆</span>
+        <span>تدرّب</span>
+      </button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="references">
+        <span class="tab-icon">📚</span>
+        <span>المصادر</span>
+      </button>
+    </div>
+  </nav>
 
   <script src="./js/app.js" defer></script>
 </body>

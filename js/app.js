@@ -152,7 +152,8 @@
     });
 
     $$('[data-jump]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
         const target = btn.dataset.jump;
         if (target === 'explorer') {
           state.explorerMode = 'tree';
@@ -225,10 +226,11 @@
     `;
 
     const iconMap = { scroll: '📜', scale: '⚖️', microscope: '🔍', book: '📖' };
+    const tintClasses = ['tint-emerald', 'tint-gold', 'tint-plum', 'tint-sky'];
     $('#pillarsGrid').innerHTML = pillars
       .map(
-        (p) => `
-        <button type="button" class="pillar-card ${p.id === state.selectedPillarId ? 'active' : ''}" data-pillar="${escapeHtml(p.id)}">
+        (p, idx) => `
+        <button type="button" class="pillar-card ${tintClasses[idx % tintClasses.length]} ${p.id === state.selectedPillarId ? 'active' : ''}" data-pillar="${escapeHtml(p.id)}">
           <div class="pillar-badge">${iconMap[p.icon] || '◈'}</div>
           <h4>${escapeHtml(p.title)}</h4>
           <p>${escapeHtml(p.summary)}</p>
