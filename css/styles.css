@@ -174,29 +174,32 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-block: 0.9rem;
+  padding-block: 0.75rem;
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
   min-width: 0;
+  line-height: 0;
   text-decoration: none;
 }
 
 .brand-banner-logo {
   display: block;
-  height: 86px;
+  height: 104px;
   width: auto;
-  max-width: min(370px, 66vw);
+  max-width: min(440px, 68vw);
   object-fit: contain;
   object-position: right center;
+  transform: translateY(-2px);
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.38));
   transition: transform 0.2s ease;
 }
 
 .brand:hover .brand-banner-logo {
-  transform: scale(1.015);
+  transform: translateY(-2px) scale(1.015);
 }
 
 .header-actions {
@@ -1412,10 +1415,10 @@ body {
     border-radius: 0 0 1.4rem 1.4rem;
   }
   .header-inner {
-    padding-block: 0.7rem;
+    padding-block: 0.65rem;
   }
   .brand-banner-logo {
-    height: 64px;
+    height: 76px;
     max-width: 68vw;
   }
   .hero-card {
