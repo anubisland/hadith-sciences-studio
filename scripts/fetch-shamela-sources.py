@@ -20,13 +20,13 @@ HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/
 
 # Core books to download locally for verbatim text extraction & verification
 DOWNLOAD_PLAN = [
-    {'id': 616,   'level': '01-mustalah',   'slug': 'نخبة-الفكر-ابن-حجر',            'max_pages': 30},
-    {'id': 37456, 'level': '01-mustalah',   'slug': 'نزهة-النظر-ابن-حجر',            'max_pages': 180},
-    {'id': 22870, 'level': '01-mustalah',   'slug': 'مقدمة-ابن-الصلاح',              'max_pages': 110},
-    {'id': 21571, 'level': '01-mustalah',   'slug': 'الباعث-الحثيث-أحمد-شاكر',       'max_pages': 80},
-    {'id': 8609,  'level': '02-jarh-tadil', 'slug': 'مقدمة-تقريب-التهذيب-ابن-حجر',   'max_pages': 25},
-    {'id': 9552,  'level': '03-ilal',       'slug': 'شرح-علل-الترمذي-ابن-رجب',       'max_pages': 40},
-    {'id': 31304, 'level': '04-sharh-fiqh', 'slug': 'بهجة-قلوب-الأبرار-السعدي',      'max_pages': 30},
+    {'id': 616,   'level': '01-mustalah',   'slug': 'نخبة-الفكر-ابن-حجر',            'max_pages': 100},
+    {'id': 37456, 'level': '01-mustalah',   'slug': 'نزهة-النظر-ابن-حجر',            'max_pages': 250},
+    {'id': 22870, 'level': '01-mustalah',   'slug': 'مقدمة-ابن-الصلاح',              'max_pages': 450},
+    {'id': 21571, 'level': '01-mustalah',   'slug': 'الباعث-الحثيث-أحمد-شاكر',       'max_pages': 100},
+    {'id': 8609,  'level': '02-jarh-tadil', 'slug': 'مقدمة-تقريب-التهذيب-ابن-حجر',   'max_pages': 30},
+    {'id': 9552,  'level': '03-ilal',       'slug': 'شرح-علل-الترمذي-ابن-رجب',       'max_pages': 300},
+    {'id': 31304, 'level': '04-sharh-fiqh', 'slug': 'بهجة-قلوب-الأبرار-السعدي',      'max_pages': 250},
 ]
 
 # Additional catalog books to fetch bibliographic metadata for docs/sources.md

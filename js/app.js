@@ -73,17 +73,26 @@
 
   function updateHeaderProgress() {
     if (!state.data) return;
-    const total =
-      state.data.sanadLabCases.length +
-      state.data.quizzes.length +
-      state.data.flashcards.length;
-    const done =
-      state.progress.completedLabCases.length +
-      state.progress.correctQuizzes.length +
-      state.progress.masteredFlashcards.length;
+    const totalLab = state.data.sanadLabCases.length;
+    const totalQuiz = state.data.quizzes.length;
+    const totalFc = state.data.flashcards.length;
+    const total = totalLab + totalQuiz + totalFc;
+    const doneLab = state.progress.completedLabCases.length;
+    const doneQuiz = state.progress.correctQuizzes.length;
+    const doneFc = state.progress.masteredFlashcards.length;
+    const done = doneLab + doneQuiz + doneFc;
     const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
-    const el = $('#headerProgressText');
-    if (el) el.textContent = `التقدم: ${pct}%`;
+
+    const pctEl = $('#settingsProgressPct');
+    const sumEl = $('#settingsProgressSummary');
+    const barEl = $('#settingsProgressBar');
+    const detEl = $('#settingsProgressDetail');
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (sumEl) sumEl.textContent = `أتممت ${done} من أصل ${total} نشاطاً تعليمياً وتدريبياً.`;
+    if (barEl) barEl.style.width = `${pct}%`;
+    if (detEl) {
+      detEl.textContent = `مختبر الأسانيد: ${doneLab}/${totalLab} • الاختبارات: ${doneQuiz}/${totalQuiz} • بطاقات المراجعة: ${doneFc}/${totalFc}`;
+    }
   }
 
   // ---------- Theme & PWA ----------
@@ -102,7 +111,9 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
     const icon = $('#themeIcon');
+    const label = $('#themeLabel');
     if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+    if (label) label.textContent = theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
     const metaTheme = $('#metaThemeColor');
     if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#06100d' : '#FAF8F5');
   }
@@ -165,6 +176,54 @@
       });
     });
 
+    // Settings Modal Controls
+    const modal = $('#settingsModal');
+    const openSettings = (tabName = 'guide') => {
+      if (!modal) return;
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      switchSettingsTab(tabName);
+      updateHeaderProgress();
+    };
+    const closeSettings = () => {
+      if (!modal) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    $('#openSettingsBtn')?.addEventListener('click', () => openSettings('guide'));
+    $('#openGuideQuickBtn')?.addEventListener('click', () => openSettings('guide'));
+    $('#closeSettingsBtn')?.addEventListener('click', closeSettings);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeSettings();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.hidden) closeSettings();
+    });
+
+    $$('[data-settings-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchSettingsTab(btn.dataset.settingsTab));
+    });
+
+    const scrollToPillars = () => {
+      switchView('overview');
+      setTimeout(() => {
+        $('#pillarsSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    };
+    $('#startLearningPathBtn')?.addEventListener('click', scrollToPillars);
+    $('#stepCardPillars')?.addEventListener('click', scrollToPillars);
+
+    $('#resetAllProgressBtn')?.addEventListener('click', () => {
+      if (!window.confirm('هل تريد مسح جميع سجلات التقدم المحفوظة محلياً والبدء من جديد؟')) return;
+      state.progress = { completedLabCases: [], correctQuizzes: [], masteredFlashcards: [] };
+      state.revealedChecks = {};
+      state.quizAnswered = {};
+      saveProgress();
+      renderSanadLab();
+      renderPractice();
+    });
+
     // Subtabs: Explorer
     $$('[data-explorer-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -188,6 +247,42 @@
         syncPracticeSubtabs();
       });
     });
+  }
+
+  function switchSettingsTab(tabName) {
+    $$('[data-settings-tab]').forEach((b) =>
+      b.classList.toggle('active', b.dataset.settingsTab === tabName)
+    );
+    $('#settingsPaneGuide').hidden = tabName !== 'guide';
+    $('#settingsPaneSources').hidden = tabName !== 'sources';
+    $('#settingsPanePrefs').hidden = tabName !== 'prefs';
+  }
+
+  function renderSettingsSources() {
+    if (!state.data) return;
+    const container = $('#settingsSourcesList');
+    if (!container) return;
+    container.innerHTML = state.data.references
+      .map(
+        (group) => `
+        <div class="settings-source-item">
+          <strong style="color:var(--primary);display:block;margin-bottom:0.35rem;">${escapeHtml(group.category)}</strong>
+          ${group.books
+            .map(
+              (b) => `
+              <div style="margin-bottom:0.35rem;">
+                • <strong>${escapeHtml(b.title)}</strong> — <span style="color:var(--text-muted);">${escapeHtml(b.author)}</span>
+                ${
+                  b.shamelaUrl
+                    ? ` <a class="shamela-link" href="${escapeHtml(b.shamelaUrl)}" target="_blank" rel="noopener noreferrer">[الشاملة ↗]</a>`
+                    : ''
+                }
+              </div>`
+            )
+            .join('')}
+        </div>`
+      )
+      .join('');
   }
 
   function syncExplorerSubtabs() {
@@ -906,6 +1001,7 @@
       renderJarhAndIlal();
       renderPractice();
       renderReferences();
+      renderSettingsSources();
       switchView('overview');
     } catch (err) {
       $('#loadingState').innerHTML = `

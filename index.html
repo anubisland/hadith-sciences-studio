@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FAF8F5" id="metaThemeColor" />
-  <meta name="description" content="مختبر علوم الحديث النبوي: تطبيق ويب تقدمي تفاعلي لتعلم مصطلح الحديث، الجرح والتعديل، العلل والتخريج، وشرح الحديث وفقهه على منهج أهل السنة والجماعة." />
+  <meta name="description" content="مسار تعليمي تفاعلي لفهم علوم الحديث النبوي: مصطلح الحديث، الجرح والتعديل، العلل والتخريج، وشرح الحديث وفقهه على منهج أهل السنة والجماعة." />
   <title>علوم الحديث النبوي | Hadith Sciences Studio</title>
 
   <link rel="manifest" href="./manifest.json" />
@@ -17,27 +17,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/styles.css?v=1.3.3" />
+  <link rel="stylesheet" href="./css/styles.css?v=1.4.0" />
 </head>
 <body>
-  <!-- Curved Islamic Header (Matching Ulum al-Quran / Aqeedah / Noor) -->
+  <!-- Clean Curved Islamic Header: Main Logo + Settings Button Only -->
   <header class="islamic-header">
     <div class="container header-inner">
       <a href="#overview" class="brand" data-jump="overview" aria-label="الرئيسية - علوم الحديث">
         <img src="./icons/header-logo.png" alt="علوم الحديث النبوي" class="brand-banner-logo" width="640" height="183" />
-        <h1 class="sr-only">مختبر علوم الحديث النبوي</h1>
+        <h1 class="sr-only">علوم الحديث النبوي</h1>
       </a>
 
       <div class="header-actions">
-        <div class="progress-pill" id="headerProgressPill" title="تقدمك المحفوظ محلياً">
-          <span class="progress-dot"></span>
-          <span id="headerProgressText">التقدم: 0%</span>
-        </div>
-        <button type="button" class="header-gold-btn" id="installPwaBtn" hidden aria-label="تثبيت التطبيق" title="تثبيت التطبيق على جهازك">
-          <span>⬇ تثبيت</span>
-        </button>
-        <button type="button" class="header-gold-btn icon-only" id="themeToggleBtn" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل الوضع">
-          <span id="themeIcon">🌙</span>
+        <button type="button" class="header-gold-btn settings-trigger" id="openSettingsBtn" aria-label="الإعدادات ودليل الاستخدام والمصادر" title="الإعدادات ودليل الاستخدام">
+          <span aria-hidden="true">⚙️</span>
         </button>
       </div>
     </div>
@@ -50,66 +43,71 @@
       <p>جارٍ تحميل المادة العلمية لعلوم الحديث...</p>
     </div>
 
-    <!-- VIEW 1: Overview & 4 Core Pillars -->
+    <!-- VIEW 1: Overview & Educational Learning Path -->
     <section id="view-overview" class="view-section active" hidden>
       <div class="hero-card">
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-content">
-          <span class="hero-kicker">✦ السلام عليكم ورحمة الله — منهج أهل السنة والجماعة</span>
-          <h2>رحلتك التفاعلية في علوم الحديث النبوي</h2>
+          <span class="hero-kicker">✦ مسار تعليمي وتدريبي — منهج أهل السنة والجماعة</span>
+          <h2>مسارك التعليمي في علوم الحديث النبوي</h2>
           <p class="hero-desc">
-            افحص الأسانيد خطوة بخطوة، وازن بين مراتب الجرح والتعديل، واكتشف الفروق الدقيقة بين الأنواع والعلل، واختبر ملكتك الحديثية بتوثيق مباشر من أمهات كتب المحدثين.
+            تعلّم أصول علم الحديث وطريقة تفكير المحدثين خطوة بخطوة: ابدأ بفهم الأركان الأربعة، ثم تدرّب عملياً على نماذج إسنادية جاهزة، وثبّت فهمك بالاختبارات والبطاقات الموثقة من أمهات الكتب.
           </p>
           <div class="hero-cta">
-            <button type="button" class="btn btn-gold" data-jump="sanad-lab">⛓ ابدأ مختبر فحص السند</button>
-            <button type="button" class="btn btn-glass" data-jump="explorer">⚖ جرّب شجرة الحكم</button>
+            <button type="button" class="btn btn-gold" id="startLearningPathBtn">📖 ابدأ بتعلّم الأركان الأربعة</button>
+            <button type="button" class="btn btn-glass" data-jump="sanad-lab">⛓️ تدرّب على نماذج الأسانيد</button>
+            <button type="button" class="btn btn-glass" id="openGuideQuickBtn">❓ كيف أستخدم البرنامج؟</button>
           </div>
         </div>
         <div class="hero-stats" id="heroStats"></div>
       </div>
 
-      <!-- Calm Tinted Interactive Module Cards -->
+      <!-- 4-Step Guided Learning Path Cards -->
       <div class="section-head">
-        <h3>الوحدات التفاعلية</h3>
-        <p>اختر الوحدة التي ترغب في استكشافها والتطبيق عليها.</p>
+        <h3>خطوات المسار التعليمي</h3>
+        <p>اتبع الخطوات بالترتيب أو انتقل مباشرة للوحدة التي تريد التدرّب عليها.</p>
       </div>
       <div class="modules-grid">
-        <button type="button" class="module-card tint-emerald" data-jump="sanad-lab">
+        <button type="button" class="module-card tint-emerald" id="stepCardPillars">
+          <span class="step-badge">الخطوة ١</span>
+          <span class="module-emoji">📜</span>
+          <h4>تعلّم الأركان الأربعة</h4>
+          <p>اقرأ الدروس المختصرة والنصوص الحرفية الموثقة لتفهم المصطلح والرجال والعلل والفقه.</p>
+        </button>
+        <button type="button" class="module-card tint-gold" data-jump="sanad-lab">
+          <span class="step-badge">الخطوة ٢</span>
           <span class="module-emoji">⛓️</span>
-          <h4>مختبر فحص السند</h4>
-          <p>تحقق من شروط القبول الخمسة خطوة بخطوة للوصول إلى الحكم.</p>
+          <h4>تدرّب في مختبر الأسانيد</h4>
+          <p>طبّق شروط القبول الخمسة على ٥ نماذج حديثية جاهزة لترى كيف يحكم المحدثون.</p>
         </button>
-        <button type="button" class="module-card tint-gold" data-jump="explorer">
+        <button type="button" class="module-card tint-plum" data-jump="explorer">
+          <span class="step-badge">الخطوة ٣</span>
           <span class="module-emoji">⚖️</span>
-          <h4>مستكشف الأنواع والشجرة</h4>
-          <p>مقارنات بصرية وشجرة قرار تفاعلية لتصنيف الحديث.</p>
-        </button>
-        <button type="button" class="module-card tint-plum" data-jump="jarh-ilal">
-          <span class="module-emoji">🔍</span>
-          <h4>الجرح والتعديل والعلل</h4>
-          <p>مراتب النقاد وتراجم الرواة وكشف العلل ومختلف الحديث.</p>
+          <h4>قارن الأنواع وخريطة الحكم</h4>
+          <p>ميّز بين المصطلحات المتقاربة وجرّب شجرة التصنيف التفاعلية لفهم تقسيمات الخبر.</p>
         </button>
         <button type="button" class="module-card tint-sky" data-jump="practice">
+          <span class="step-badge">الخطوة ٤</span>
           <span class="module-emoji">🏆</span>
-          <h4>الاختبارات والبطاقات</h4>
-          <p>تشخيص حالات إسنادية وبطاقات مراجعة تحفظ تقدمك محلياً.</p>
+          <h4>اختبر فهمك وراجع بالبطاقات</h4>
+          <p>شخّص حالات إسنادية تطبيقية وثبّت القواعد ببطاقات المراجعة السريعة.</p>
         </button>
       </div>
 
-      <div class="section-head">
+      <div class="section-head" id="pillarsSection">
         <h3>الأركان الأربعة لعلوم الحديث</h3>
-        <p>اختر ركناً لاستعراض دروسه المحرّرة ومفاتيحه العلمية ومصادره.</p>
+        <p>اضغط على أي ركن لاستعراض دروسه المحرّرة ونصوصه الحرفية الموثقة من المكتبة الشاملة.</p>
       </div>
 
       <div class="pillars-grid" id="pillarsGrid"></div>
       <div class="pillar-detail-panel" id="pillarDetailPanel"></div>
     </section>
 
-    <!-- VIEW 2: Interactive Sanad & Ruling Simulator -->
+    <!-- VIEW 2: Interactive Sanad Training Lab -->
     <section id="view-sanad-lab" class="view-section" hidden>
       <div class="section-head">
-        <h3>مختبر فحص السند والحكم على الحديث</h3>
-        <p>اختر حالة تطبيقية، ثم افحص الشروط الخمسة للحديث الصحيح خطوة بخطوة لتصل إلى الحكم العلمي المعلّل.</p>
+        <h3>مختبر التدريب على فحص الأسانيد</h3>
+        <p>اختر إحدى الحالات التدريبية الجاهزة أدناه، ثم افحص الشروط الخمسة للحديث الصحيح خطوة بخطوة لتتعلّم عملياً كيف يصل المحدثون إلى الحكم العلمي.</p>
       </div>
 
       <div class="case-selector-bar" id="labCaseSelector"></div>
@@ -119,13 +117,13 @@
     <!-- VIEW 3: Classification & Defect Explorer + Decision Tree -->
     <section id="view-explorer" class="view-section" hidden>
       <div class="section-head">
-        <h3>مستكشف الأنواع والعلل وشجرة الحكم</h3>
-        <p>قارن بصرياً بين المصطلحات المتقاربة، أو استخدم شجرة اتخاذ القرار التفاعلية لتصنيف أي حديث خطوة بخطوة.</p>
+        <h3>مستكشف الأنواع والعلل وخريطة التصنيف</h3>
+        <p>قارن بصرياً بين المصطلحات المتقاربة، أو استخدم شجرة التصنيف التفاعلية لتفهم كيف تتفرع أحكام الحديث خطوة بخطوة.</p>
       </div>
 
       <div class="subtab-bar">
         <button type="button" class="subtab-btn active" data-explorer-mode="comparisons">بطاقات المقارنة البصرية</button>
-        <button type="button" class="subtab-btn" data-explorer-mode="tree">شجرة الحكم التفاعلية</button>
+        <button type="button" class="subtab-btn" data-explorer-mode="tree">شجرة التصنيف التفاعلية</button>
       </div>
 
       <div id="explorerComparisonsPane">
@@ -176,7 +174,7 @@
     <section id="view-references" class="view-section" hidden>
       <div class="section-head">
         <h3>المصادر والمراجع المعتمدة</h3>
-        <p>أمهات كتب أهل السنة والجماعة التي بُني عليها منهج التطبيق وتوثيقاته.</p>
+        <p>أمهات كتب أهل السنة والجماعة التي بُني عليها منهج التطبيق وتوثيقاته مع روابطها المباشرة في المكتبة الشاملة.</p>
       </div>
 
       <div class="search-bar-wrap">
@@ -193,7 +191,7 @@
     </div>
   </footer>
 
-  <!-- Bottom Islamic Navigation Bar (Matching Ulum al-Quran / Aqeedah / Noor) -->
+  <!-- Bottom Islamic Navigation Bar -->
   <nav class="islamic-nav" aria-label="التنقل الرئيسي">
     <div class="islamic-nav-inner" role="tablist">
       <button class="nav-tab active" role="tab" aria-selected="true" data-view="overview">
@@ -223,6 +221,120 @@
     </div>
   </nav>
 
-  <script src="./js/app.js?v=1.3.3" defer></script>
+  <!-- Settings, User Guide & Documentation Modal -->
+  <div id="settingsModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="settingsModalTitle">⚙️ الإعدادات ودليل الاستخدام والمصادر</h3>
+          <p>دليلك للتعلّم، وتوثيق المصادر، وتخصيص مظهر التطبيق.</p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeSettingsBtn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button type="button" class="subtab-btn active" data-settings-tab="guide">📖 دليل الاستخدام</button>
+        <button type="button" class="subtab-btn" data-settings-tab="sources">📚 المصادر والتوثيق</button>
+        <button type="button" class="subtab-btn" data-settings-tab="prefs">🎨 التفضيلات والتقدم</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: User Guide -->
+        <div id="settingsPaneGuide">
+          <div class="guide-intro">
+            <strong>ما فكرة هذا البرنامج؟</strong>
+            <p>
+              هذا التطبيق <strong>مسار تعليمي وتدريبي</strong> لفهم قواعد علوم الحديث ومنهج المحدثين (على غرار تطبيقي <em>علوم القرآن</em> و<em>العقيدة</em>). لا تحتاج إلى كتابة حديث لفحصه هنا، بل تتعلّم القواعد من أمهات الكتب وتتدرّب عملياً على حالات إسنادية جاهزة.
+            </p>
+          </div>
+          <ol class="guide-steps">
+            <li>
+              <strong>الخطوة ١ — تعلّم الأركان الأربعة (الرئيسية):</strong>
+              اختر أحد الأركان الأربعة (المصطلح، الجرح والتعديل، العلل والتخريج، الشرح والفقه) لقراءة الدروس المحرّرة والنصوص الحرفية الموثقة بأرقام الصفحات من المكتبة الشاملة.
+            </li>
+            <li>
+              <strong>الخطوة ٢ — تدرّب عملياً في مختبر الأسانيد (⛓️ المختبر):</strong>
+              اختر إحدى الحالات التدريبية الخمس الجاهزة، اقرأ سلسلة الرواة، ثم اضغط <em>«افحص الشرط»</em> على الشروط الخمسة للحديث الصحيح لتتعلم كيف يصل المحدثون إلى الحكم النهائي المعلّل.
+            </li>
+            <li>
+              <strong>الخطوة ٣ — قارن المصطلحات وجرّب خريطة التصنيف (⚖️ الأنواع):</strong>
+              استعرض الفروق الدقيقة بين المصطلحات المتقاربة (مثل الحسن لذاته ولغيره، والمرسل والمنقطع)، أو استخدم <em>شجرة التصنيف التفاعلية</em> بالإجابة بـ (نعم / لا) لفهم شجرة تقسيمات الخبر.
+            </li>
+            <li>
+              <strong>الخطوة ٤ — استكشف الجرح والتعديل والعلل (🔍 الرجال والعلل):</strong>
+              اطّلع على سلم التعديل والتجريح (١٢ مرتبة)، وقواعد الترجيح عند التعارض، ونماذج كشف العلل الخفية ومنهج الجمع في مختلف الحديث.
+            </li>
+            <li>
+              <strong>الخطوة ٥ — اختبر فهمك وراجع بالبطاقات (🏆 تدرّب):</strong>
+              أجب عن أسئلة التشخيص الإسنادي، وراجع القواعد ببطاقات المراجعة القابلة للقلب مع حفظ تقدمك محلياً على جهازك.
+            </li>
+          </ol>
+        </div>
+
+        <!-- Tab 2: Sources & Documentation -->
+        <div id="settingsPaneSources" hidden>
+          <div class="guide-intro">
+            <strong>منهج التوثيق والمراجعة العلمية</strong>
+            <p>
+              تم تحميل النصوص الأصلية للكتب المختصرة الأساسية من <strong>المكتبة الشاملة (shamela.ws)</strong> ومطابقة النصوص الحرفية المستشهد بها داخل الدروس بأرقام الصفحات (نتيجة المطابقة: <strong>7 / 7 نصوص حرفية موثقة</strong>)، مع فهرسة 15 مرجعاً معتمداً من كتب أهل السنة والجماعة.
+            </p>
+          </div>
+          <div id="settingsSourcesList" class="settings-sources-list"></div>
+        </div>
+
+        <!-- Tab 3: Preferences, Theme, PWA Install & Progress -->
+        <div id="settingsPanePrefs" hidden>
+          <div class="pref-card">
+            <div class="pref-row">
+              <div>
+                <strong>📊 تقدمك المحفوظ محلياً</strong>
+                <p id="settingsProgressSummary">التقدم الإجمالي: 0%</p>
+              </div>
+              <span class="citation-tag" id="settingsProgressPct" style="margin:0;">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="settingsProgressBar" style="width:0%;"></div>
+            </div>
+            <p class="pref-detail" id="settingsProgressDetail"></p>
+          </div>
+
+          <div class="pref-card">
+            <div class="pref-row">
+              <div>
+                <strong>🌙 المظهر (النهاري / الليلي)</strong>
+                <p>بدّل بين الخلفية الفاتحة الهادئة والوضع الليلي المريح للقراءة.</p>
+              </div>
+              <button type="button" class="btn btn-teal" id="themeToggleBtn">
+                <span id="themeIcon">🌙</span>
+                <span id="themeLabel">الوضع الليلي</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pref-card">
+            <div class="pref-row">
+              <div>
+                <strong>📱 تثبيت التطبيق على جهازك (PWA)</strong>
+                <p id="installStatusText">يمكنك تثبيت التطبيق للعمل دون إنترنت بأيقونته المستقلة على الشاشة الرئيسية.</p>
+              </div>
+              <button type="button" class="btn btn-gold" id="installPwaBtn" hidden>⬇ تثبيت الآن</button>
+            </div>
+          </div>
+
+          <div class="pref-card">
+            <div class="pref-row">
+              <div>
+                <strong>🔄 إعادة ضبط التقدم</strong>
+                <p>مسح حالات المختبر المكتملة والاختبارات والبطاقات المحفوظة للبدء من جديد.</p>
+              </div>
+              <button type="button" class="btn btn-outline" id="resetAllProgressBtn">إعادة الضبط</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js?v=1.4.0" defer></script>
 </body>
 </html>

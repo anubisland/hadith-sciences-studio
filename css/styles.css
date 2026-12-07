@@ -248,11 +248,12 @@ body {
   transition: background 0.2s ease, transform 0.15s ease;
 }
 
-.header-gold-btn.icon-only {
-  width: 38px;
-  height: 38px;
+.header-gold-btn.settings-trigger {
+  width: 46px;
+  height: 46px;
   padding: 0;
-  font-size: 1rem;
+  border-radius: 14px;
+  font-size: 1.25rem;
 }
 
 .header-gold-btn:hover {
@@ -608,6 +609,24 @@ body {
   border-color: var(--gold) !important;
 }
 
+.step-badge {
+  display: inline-block;
+  padding: 0.16rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(15, 76, 58, 0.12);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  margin-inline-end: 0.4rem;
+  vertical-align: middle;
+}
+
+[data-theme="dark"] .step-badge {
+  background: rgba(226, 194, 107, 0.18);
+  color: #F5D77A;
+}
+
 .module-emoji {
   display: inline-flex;
   align-items: center;
@@ -621,7 +640,25 @@ body {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-[data-theme="dark"] .module-emoji {
+[data-theme="dark"] .step-badge {
+  display: inline-block;
+  padding: 0.16rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(15, 76, 58, 0.12);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  margin-inline-end: 0.4rem;
+  vertical-align: middle;
+}
+
+[data-theme="dark"] .step-badge {
+  background: rgba(226, 194, 107, 0.18);
+  color: #F5D77A;
+}
+
+.module-emoji {
   background: rgba(255, 255, 255, 0.1);
 }
 
@@ -1379,6 +1416,185 @@ body {
 }
 
 /* ==========================================================================
+   Settings, User Guide & Documentation Modal
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(6, 18, 14, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated-solid);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.15rem 1.35rem;
+  background: linear-gradient(135deg, #0F4C3A 0%, #0a2e24 100%);
+  color: #ffffff;
+  border-bottom: 2px solid #C59B27;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  color: #F5D77A;
+}
+
+.modal-header p {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.modal-close-btn {
+  border: 1px solid rgba(226, 194, 107, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: #F5D77A;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.modal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-body {
+  padding: 1.2rem 1.35rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.guide-intro {
+  background: var(--tint-gold-bg);
+  border: 1px solid var(--tint-gold-border);
+  border-right: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 0.9rem 1.05rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.guide-intro p {
+  margin: 0.3rem 0 0;
+}
+
+.guide-steps {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.guide-steps li {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.guide-steps li strong {
+  display: block;
+  color: var(--primary);
+  margin-bottom: 0.2rem;
+}
+
+.settings-sources-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.settings-source-item {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  font-size: 0.86rem;
+}
+
+.pref-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 0.95rem 1.05rem;
+  margin-bottom: 0.8rem;
+}
+
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.pref-row p {
+  margin: 0.15rem 0 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 76, 58, 0.14);
+  overflow: hidden;
+  margin-top: 0.7rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0F4C3A, #C59B27);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.pref-detail {
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
    Footer (Spaced Above Fixed Islamic Bottom Nav)
    ========================================================================== */
 .app-footer {
@@ -1421,22 +1637,14 @@ body {
   }
   .brand-banner-logo {
     height: auto;
-    max-height: 58px;
+    max-height: 68px;
     width: auto;
     max-width: 100%;
   }
-  .header-actions {
-    gap: 0.35rem;
-  }
-  .header-gold-btn {
-    padding: 0.34rem 0.55rem;
-    font-size: 0.76rem;
-    border-radius: 10px;
-  }
-  .header-gold-btn.icon-only {
-    width: 34px;
-    height: 34px;
-    font-size: 0.92rem;
+  .header-gold-btn.settings-trigger {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
   }
   .hero-card {
     padding: 1.3rem;
