@@ -103,6 +103,8 @@
     document.documentElement.setAttribute('data-theme', theme);
     const icon = $('#themeIcon');
     if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+    const metaTheme = $('#metaThemeColor');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#06100d' : '#FAF8F5');
   }
 
   function initPWA() {
@@ -263,7 +265,22 @@
             <ul>
               ${lesson.keyPoints.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
             </ul>
-            <span class="citation-tag">📚 المصدر: ${escapeHtml(lesson.citation)}</span>
+            ${
+              lesson.verbatimQuote
+                ? `<div class="verbatim-box">
+                     <span class="verbatim-label">📜 نصّ حرفي موثّق من المصدر الأصلي:</span>
+                     <p class="verbatim-text">«${escapeHtml(lesson.verbatimQuote)}»</p>
+                   </div>`
+                : ''
+            }
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+              <span class="citation-tag">📚 المصدر: ${escapeHtml(lesson.citation)}</span>
+              ${
+                lesson.shamelaUrl
+                  ? `<a class="shamela-link" href="${escapeHtml(lesson.shamelaUrl)}" target="_blank" rel="noopener noreferrer">رابط المكتبة الشاملة ↗</a>`
+                  : ''
+              }
+            </div>
           </article>`
         )
         .join('')}
@@ -851,6 +868,11 @@
                 <strong>${escapeHtml(b.title)}</strong>
                 <span class="author">${escapeHtml(b.author)}</span>
                 <p>${escapeHtml(b.role)}</p>
+                ${
+                  b.shamelaUrl
+                    ? `<a class="shamela-link" href="${escapeHtml(b.shamelaUrl)}" target="_blank" rel="noopener noreferrer">📖 تصفّح الكتاب في المكتبة الشاملة (رقم ${escapeHtml(b.shamelaId)}) ↗</a>`
+                    : ''
+                }
               </div>`
             )
             .join('')}

@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#06100d",
-  "theme_color": "#0F4C3A",
+  "background_color": "#FAF8F5",
+  "theme_color": "#FAF8F5",
   "categories": ["education", "books", "reference"],
   "icons": [
     {

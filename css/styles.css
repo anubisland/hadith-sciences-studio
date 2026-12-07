@@ -186,12 +186,12 @@ body {
 
 .brand-banner-logo {
   display: block;
-  height: 62px;
+  height: 86px;
   width: auto;
-  max-width: min(260px, 58vw);
+  max-width: min(370px, 66vw);
   object-fit: contain;
   object-position: right center;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.38));
   transition: transform 0.2s ease;
 }
 
@@ -267,13 +267,13 @@ body {
   bottom: 0;
   inset-inline: 0;
   z-index: 45;
-  background-color: #dfefe8;
+  background-color: #c8e5d8;
   background-image:
     url('../assets/pattern-page.svg'),
-    linear-gradient(135deg, #d7ebe2 0%, #eaf5f0 100%);
+    linear-gradient(135deg, #bdded0 0%, #d4ece1 100%);
   background-size: 80px 80px, 100% 100%;
   border-radius: 1.4rem 1.4rem 0 0;
-  box-shadow: 0 -2px 0 #C59B27, 0 -6px 18px rgba(15, 76, 58, 0.12);
+  box-shadow: 0 -2px 0 #C59B27, 0 -6px 18px rgba(15, 76, 58, 0.14);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -371,16 +371,16 @@ body {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background-color: #dfefe8;
+  background-color: #c8e5d8;
   background-image:
     url('../assets/pattern-page.svg'),
-    linear-gradient(135deg, #d7ebe2 0%, #eaf5f0 100%);
+    linear-gradient(135deg, #bdded0 0%, #d4ece1 100%);
   background-size: 80px 80px, 100% 100%;
-  border: 1.5px solid rgba(197, 155, 39, 0.42);
-  color: #153229;
+  border: 1.5px solid rgba(197, 155, 39, 0.48);
+  color: #102e25;
   padding: 1.75rem;
   margin-bottom: 1.75rem;
-  box-shadow: 0 6px 20px rgba(15, 76, 58, 0.08);
+  box-shadow: 0 8px 22px rgba(15, 76, 58, 0.11);
   display: grid;
   grid-template-columns: 1.45fr 1fr;
   gap: 1.4rem;
@@ -792,6 +792,47 @@ body {
   color: var(--gold);
   font-size: 0.8rem;
   font-weight: 600;
+  text-decoration: none;
+}
+
+.verbatim-box {
+  margin: 0.75rem 0 0.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--tint-gold-bg);
+  border: 1px solid var(--tint-gold-border);
+  border-right: 4px solid var(--gold);
+}
+
+.verbatim-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+
+.verbatim-text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: var(--text);
+}
+
+.shamela-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.shamela-link:hover {
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -1399,7 +1440,8 @@ body {
     padding-block: 0.7rem;
   }
   .brand-banner-logo {
-    height: 48px;
+    height: 64px;
+    max-width: 68vw;
   }
   .hero-card {
     padding: 1.3rem;
