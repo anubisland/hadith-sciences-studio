@@ -1,6 +1,6 @@
 # مختبر علوم الحديث النبوي | Hadith Sciences Studio
 
-تطبيق ويب تقدمي (PWA) تفاعلي ذكي باللغة العربية (`dir="rtl"`) لتعليم **علوم الحديث النبوي** على منهج أهل السنة والجماعة، ضمن مؤسسة **`anubisland`** على GitHub.
+تطبيق ويب تقدمي (PWA) تفاعلي ذكي باللغة العربية (`dir="rtl"`) لتعليم **علوم الحديث النبوي** على منهج أهل السنة والجماعة، ضمن مؤسسة **`Anubisland`** على GitHub.
 
 ## الأركان العلمية المغطاة
 1. **مصطلح الحديث وأنواعه:** المتواتر والآحاد (المشهور، العزيز، الغريب)، المقبول والمردود (الصحيح لذاته ولغيره، الحسن لذاته ولغيره، الضعيف وأسبابه)، المرفوع والموقوف والمقطوع.
@@ -36,7 +36,7 @@ hadith-sciences-studio/
 
 ## التشغيل والنشر على GitHub Pages
 - لا يحتاج التطبيق إلى خطوة بناء (Zero-build static PWA).
-- للنشر على GitHub Pages تحت `anubisland/hadith-sciences-studio`: ارفع الملفات إلى الفرع `main` وفعّل **Settings → Pages → Deploy from a branch (`main` / `root`)**.
+- للنشر على GitHub Pages تحت `Anubisland/hadith-sciences-studio`: ارفع الملفات إلى الفرع `main` وفعّل **Settings → Pages → Deploy from a branch (`main` / `root`)**.
 - للتجربة محلياً:
   ```bash
   python -m http.server 8080
