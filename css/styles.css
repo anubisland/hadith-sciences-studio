@@ -259,13 +259,13 @@ body {
   bottom: 0;
   inset-inline: 0;
   z-index: 45;
-  background-color: #14604a;
+  background-color: #235e4c;
   background-image:
     url('../assets/pattern-nav.svg'),
-    linear-gradient(135deg, #1a6b53 0%, #12553f 100%);
+    linear-gradient(135deg, #2b6f5b 0%, #1d5444 100%);
   background-size: 80px 80px, 100% 100%;
   border-radius: 1.4rem 1.4rem 0 0;
-  box-shadow: 0 -2px 0 #C59B27, 0 -6px 20px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 -2px 0 rgba(197, 155, 39, 0.78), 0 -6px 18px rgba(0, 0, 0, 0.16);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -355,20 +355,28 @@ body {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background-color: #0F4C3A;
+  background-color: #235e4c;
   background-image:
-    url('../assets/pattern-header.svg'),
-    linear-gradient(225deg, #0F4C3A 0%, #0a2e24 100%);
+    url('../assets/pattern-nav.svg'),
+    linear-gradient(135deg, #2b6f5b 0%, #1d5444 100%);
   background-size: 80px 80px, 100% 100%;
-  border: 1px solid rgba(226, 194, 107, 0.38);
+  border: 1px solid rgba(226, 194, 107, 0.34);
   color: #f8faf9;
   padding: 1.75rem;
   margin-bottom: 1.75rem;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 8px 24px rgba(15, 45, 36, 0.14);
   display: grid;
   grid-template-columns: 1.45fr 1fr;
   gap: 1.4rem;
   align-items: center;
+}
+
+[data-theme="dark"] .hero-card,
+[data-theme="dark"] .islamic-nav {
+  background-color: #184236;
+  background-image:
+    url('../assets/pattern-nav.svg'),
+    linear-gradient(135deg, #1f5243 0%, #143a2f 100%);
 }
 
 .hero-glow {
