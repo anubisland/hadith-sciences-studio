@@ -181,6 +181,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
+  flex: 1 1 0;
   min-width: 0;
   line-height: 0;
   text-decoration: none;
@@ -1416,17 +1417,34 @@ body {
   }
   .header-inner {
     padding-block: 0.65rem;
+    gap: 0.45rem;
   }
   .brand-banner-logo {
-    height: 76px;
-    max-width: 68vw;
+    height: auto;
+    max-height: 58px;
+    width: auto;
+    max-width: 100%;
+  }
+  .header-actions {
+    gap: 0.35rem;
+  }
+  .header-gold-btn {
+    padding: 0.34rem 0.55rem;
+    font-size: 0.76rem;
+    border-radius: 10px;
+  }
+  .header-gold-btn.icon-only {
+    width: 34px;
+    height: 34px;
+    font-size: 0.92rem;
   }
   .hero-card {
     padding: 1.3rem;
   }
   .progress-pill {
-    font-size: 0.74rem;
-    padding: 0.3rem 0.6rem;
+    font-size: 0.7rem;
+    padding: 0.28rem 0.5rem;
+    gap: 0.3rem;
   }
   .nav-tab {
     font-size: 0.68rem;
