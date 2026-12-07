@@ -19,22 +19,26 @@
   --gold-light: #E2C26B;
   --gold-soft: rgba(197, 155, 39, 0.14);
 
-  /* Calm Soft Card Tints (Light Mode) */
-  --tint-emerald-bg: linear-gradient(145deg, rgba(232, 246, 240, 0.92), rgba(255, 255, 255, 0.86));
-  --tint-emerald-border: rgba(15, 76, 58, 0.2);
-  --tint-emerald-ink: #0F4C3A;
+  /* Calm Soft Card Tints (Light Mode — clearly distinct yet restful) */
+  --tint-emerald-bg: linear-gradient(155deg, #d7f0e6 0%, #edf9f4 100%);
+  --tint-emerald-border: #82c7af;
+  --tint-emerald-accent: #0F6A53;
+  --tint-emerald-ink: #0B4D3B;
 
-  --tint-gold-bg: linear-gradient(145deg, rgba(254, 247, 230, 0.94), rgba(255, 255, 255, 0.86));
-  --tint-gold-border: rgba(197, 155, 39, 0.3);
-  --tint-gold-ink: #9A7214;
+  --tint-gold-bg: linear-gradient(155deg, #fcedc9 0%, #fef7e4 100%);
+  --tint-gold-border: #deb45a;
+  --tint-gold-accent: #B8861A;
+  --tint-gold-ink: #845D0B;
 
-  --tint-plum-bg: linear-gradient(145deg, rgba(243, 238, 252, 0.92), rgba(255, 255, 255, 0.86));
-  --tint-plum-border: rgba(109, 76, 158, 0.22);
-  --tint-plum-ink: #5B3B8C;
+  --tint-plum-bg: linear-gradient(155deg, #e7dcf9 0%, #f4effd 100%);
+  --tint-plum-border: #b395e0;
+  --tint-plum-accent: #6D4C9E;
+  --tint-plum-ink: #4F327A;
 
-  --tint-sky-bg: linear-gradient(145deg, rgba(233, 244, 252, 0.92), rgba(255, 255, 255, 0.86));
-  --tint-sky-border: rgba(29, 100, 138, 0.22);
-  --tint-sky-ink: #17587A;
+  --tint-sky-bg: linear-gradient(155deg, #d5ecfa 0%, #ecf6fd 100%);
+  --tint-sky-border: #7cb8dc;
+  --tint-sky-accent: #1D648A;
+  --tint-sky-ink: #134C6B;
 
   --sahih: #0F6A53;
   --sahih-bg: rgba(230, 246, 240, 0.92);
@@ -68,22 +72,26 @@
   --gold-light: #F5D77A;
   --gold-soft: rgba(226, 194, 107, 0.16);
 
-  /* Calm Soft Card Tints (Dark Mode) */
-  --tint-emerald-bg: linear-gradient(145deg, rgba(15, 76, 58, 0.34), rgba(14, 30, 25, 0.88));
-  --tint-emerald-border: rgba(52, 211, 153, 0.26);
+  /* Calm Soft Card Tints (Dark Mode — clearly distinct yet restful) */
+  --tint-emerald-bg: linear-gradient(155deg, rgba(16, 94, 72, 0.45), rgba(14, 34, 28, 0.92));
+  --tint-emerald-border: rgba(52, 211, 153, 0.38);
+  --tint-emerald-accent: #34D399;
   --tint-emerald-ink: #6EE7B7;
 
-  --tint-gold-bg: linear-gradient(145deg, rgba(197, 155, 39, 0.22), rgba(24, 24, 16, 0.88));
-  --tint-gold-border: rgba(226, 194, 107, 0.3);
+  --tint-gold-bg: linear-gradient(155deg, rgba(180, 134, 26, 0.34), rgba(34, 28, 14, 0.92));
+  --tint-gold-border: rgba(226, 194, 107, 0.42);
+  --tint-gold-accent: #E2C26B;
   --tint-gold-ink: #F5D77A;
 
-  --tint-plum-bg: linear-gradient(145deg, rgba(109, 76, 158, 0.26), rgba(20, 18, 32, 0.88));
-  --tint-plum-border: rgba(192, 162, 245, 0.26);
-  --tint-plum-ink: #D4BBFC;
+  --tint-plum-bg: linear-gradient(155deg, rgba(109, 76, 158, 0.42), rgba(26, 20, 42, 0.92));
+  --tint-plum-border: rgba(192, 162, 245, 0.38);
+  --tint-plum-accent: #C084FC;
+  --tint-plum-ink: #DEC9FE;
 
-  --tint-sky-bg: linear-gradient(145deg, rgba(29, 100, 138, 0.28), rgba(14, 26, 34, 0.88));
-  --tint-sky-border: rgba(125, 211, 252, 0.26);
-  --tint-sky-ink: #7DD3FC;
+  --tint-sky-bg: linear-gradient(155deg, rgba(29, 100, 138, 0.44), rgba(14, 28, 40, 0.92));
+  --tint-sky-border: rgba(125, 211, 252, 0.38);
+  --tint-sky-accent: #38BDF8;
+  --tint-sky-ink: #93DDFD;
 
   --sahih: #34D399;
   --sahih-bg: rgba(16, 94, 72, 0.32);
@@ -614,24 +622,28 @@ body {
 .tint-emerald {
   background: var(--tint-emerald-bg);
   border: 1.5px solid var(--tint-emerald-border);
+  border-top: 4px solid var(--tint-emerald-accent);
 }
 .tint-emerald h4, .tint-emerald .pillar-badge { color: var(--tint-emerald-ink); }
 
 .tint-gold {
   background: var(--tint-gold-bg);
   border: 1.5px solid var(--tint-gold-border);
+  border-top: 4px solid var(--tint-gold-accent);
 }
 .tint-gold h4, .tint-gold .pillar-badge { color: var(--tint-gold-ink); }
 
 .tint-plum {
   background: var(--tint-plum-bg);
   border: 1.5px solid var(--tint-plum-border);
+  border-top: 4px solid var(--tint-plum-accent);
 }
 .tint-plum h4, .tint-plum .pillar-badge { color: var(--tint-plum-ink); }
 
 .tint-sky {
   background: var(--tint-sky-bg);
   border: 1.5px solid var(--tint-sky-border);
+  border-top: 4px solid var(--tint-sky-accent);
 }
 .tint-sky h4, .tint-sky .pillar-badge { color: var(--tint-sky-ink); }
 

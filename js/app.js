@@ -838,11 +838,12 @@
       return;
     }
 
+    const refTints = ['tint-emerald', 'tint-gold', 'tint-plum', 'tint-sky'];
     $('#referencesGrid').innerHTML = groups
       .map(
-        (g) => `
-        <section class="card">
-          <h4 style="margin:0 0 0.75rem;color:var(--primary);">${escapeHtml(g.category)}</h4>
+        (g, idx) => `
+        <section class="card ${refTints[idx % refTints.length]}">
+          <h4 style="margin:0 0 0.75rem;">${escapeHtml(g.category)}</h4>
           ${g.books
             .map(
               (b) => `
