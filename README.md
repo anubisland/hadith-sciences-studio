@@ -42,3 +42,7 @@ hadith-sciences-studio/
   python -m http.server 8080
   ```
   ثم افتح `http://localhost:8080`.
+
+## Hosting
+
+Live at https://hadith.elwazir.org/ (self-hosted static site). Deploy with `scripts/deploy_elwazir.sh`. GitHub Pages keeps working unchanged (all paths are relative).
