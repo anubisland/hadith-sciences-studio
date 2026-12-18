@@ -43,6 +43,11 @@ hadith-sciences-studio/
   ```
   ثم افتح `http://localhost:8080`.
 
-## Hosting
+## Hosting (English)
 
-Live at https://hadith.elwazir.org/ (self-hosted static site). Deploy with `scripts/deploy_elwazir.sh`. GitHub Pages keeps working unchanged (all paths are relative).
+Hadith Sciences Studio is an Arabic, zero-build static PWA for learning the hadith sciences.
+
+- **Live:** https://hadith.elwazir.org/ (self-hosted static site behind Cloudflare).
+- **Run locally:** `python3 -m http.server 8080`, then open `http://localhost:8080`.
+- **Build:** none; the files are served as-is. When changing `css/styles.css` or `js/app.js`, bump the `?v=` query in `index.html` and `sw.js` together with `CACHE_NAME`.
+- **Deploy:** `scripts/deploy_elwazir.sh` (needs SSH access to the host). GitHub Pages keeps working unchanged (all paths are relative).
